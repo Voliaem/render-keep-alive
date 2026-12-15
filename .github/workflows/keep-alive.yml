@@ -9,4 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping Render URL
-        run: curl -f -s -o /dev/null https://montelli-discord.onrender.com/ || exit 0
+        env:
+          TARGET_URL: ${{ secrets.RENDER_URL }}
+        run: curl -f -s -o /dev/null "$TARGET_URL" || exit 0
